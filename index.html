@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>The Himalayan Trout House & Orchard — Booking enquiry</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-2: #f0ede6;
+      --border: #e2ddd2;
+      --text: #1d1b17;
+      --text-2: #5c574e;
+      --text-3: #8a8377;
+      --accent: #14665b;
+      --accent-dark: #0f4f46;
+      --accent-soft: #e5f0ed;
+      --gold: #a97725;
+      --radius: 14px;
+      --shadow: 0 18px 48px rgba(29, 27, 23, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Cantarell", "Noto Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, p { margin-top: 0; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.9);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .header-cta:hover { background: var(--accent-dark); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 48px;
+      align-items: start;
+      padding: 64px 0 56px;
+    }
+    .eyebrow {
+      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin-bottom: 16px;
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 650;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+    }
+    .lede {
+      max-width: 34em;
+      margin-bottom: 18px;
+      color: var(--text-2);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      margin-bottom: 16px;
+      color: var(--text-2);
+      font-size: 13.5px;
+    }
+    .rating { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--text); }
+    .rating span { color: var(--gold); }
+    .praise {
+      margin-bottom: 22px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    .praise strong { color: var(--text); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-quiet {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 15px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 550;
+      text-decoration: none;
+    }
+    .btn-quiet:hover { border-color: #c9c2b4; color: var(--text); }
+
+    .booking-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .booking-card h2 { margin-bottom: 4px; font-size: 18px; font-weight: 650; letter-spacing: -0.015em; }
+    .card-note { margin-bottom: 18px; color: var(--text-3); font-size: 12.5px; line-height: 1.5; }
+    .field { display: block; margin-bottom: 12px; }
+    .field span {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--text-2);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .field input, .field select {
+      width: 100%;
+      height: 42px;
+      padding: 0 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 46px;
+      margin-top: 4px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .fineprint { margin: 10px 0 0; color: var(--text-3); font-size: 11px; text-align: center; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 { margin: 0; font-size: 21px; font-weight: 650; letter-spacing: -0.02em; }
+    .section-head span { color: var(--text-3); font-size: 12px; }
+
+    .gallery-section { padding: 16px 0 54px; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 150px;
+      gap: 8px;
+    }
+    .photo-tile {
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      cursor: zoom-in;
+    }
+    .photo-tile:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .photo-grid.count-1 { grid-template-columns: 1fr; grid-auto-rows: clamp(240px, 38vw, 400px); }
+    .photo-grid.count-1 .photo-tile:first-child { grid-column: auto; grid-row: auto; }
+    .photo-grid.count-2 { grid-template-columns: 1fr 1fr; grid-auto-rows: 300px; }
+    .photo-grid.count-2 .photo-tile:first-child { grid-column: auto; grid-row: auto; }
+    .photo-grid.count-3 .photo-tile:nth-child(2),
+    .photo-grid.count-3 .photo-tile:nth-child(3) { grid-row: span 2; }
+    .photo-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .photo-tile:hover img { transform: scale(1.04); }
+    .photo-tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .photo-placeholder {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-2));
+      color: var(--accent);
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .info {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      padding: 38px 0 54px;
+      border-top: 1px solid var(--border);
+    }
+    .info h2 { margin-bottom: 8px; font-size: 15px; font-weight: 650; }
+    .info p { margin-bottom: 10px; color: var(--text-2); font-size: 13.5px; line-height: 1.6; }
+    .info a { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .info a:hover { text-decoration: underline; }
+
+    .site-footer {
+      padding: 20px 0 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-3);
+      font-size: 12px;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+    dialog.lightbox {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: rgba(12, 12, 11, 0.94);
+      color: #fff;
+    }
+    dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.5); }
+    .lightbox-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 56px 68px;
+    }
+    .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; object-fit: contain; }
+    .lightbox button {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox button:hover { background: rgba(255, 255, 255, 0.22); }
+    .lightbox-close { top: 16px; right: 18px; }
+    .lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+    .lightbox-foot {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 12px;
+      transform: translateX(-50%);
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 44px 0 40px; }
+      .info { grid-template-columns: 1fr 1fr; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
+      .photo-tile:first-child { grid-column: span 2; grid-row: span 1; }
+      .photo-grid.count-1,
+      .photo-grid.count-2 { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
+      .photo-grid.count-1 .photo-tile:first-child,
+      .photo-grid.count-2 .photo-tile:first-child { grid-column: span 2; grid-row: span 1; }
+      .photo-grid.count-3 .photo-tile:nth-child(2),
+      .photo-grid.count-3 .photo-tile:nth-child(3) { grid-row: span 1; }
+    }
+
+    @media (max-width: 620px) {
+      .wrap { width: min(1080px, calc(100% - 28px)); }
+      .hero h1 { font-size: 36px; }
+      .field-pair { grid-template-columns: 1fr; }
+      .info { grid-template-columns: 1fr; gap: 22px; }
+      .photo-grid { grid-template-columns: 1fr; grid-auto-rows: 190px; }
+      .photo-tile:first-child { grid-column: auto; }
+      .photo-grid.count-1,
+      .photo-grid.count-2 { grid-template-columns: 1fr; }
+      .photo-grid.count-1 .photo-tile:first-child,
+      .photo-grid.count-2 .photo-tile:first-child { grid-column: auto; }
+      .lightbox-inner { padding: 56px 12px; }
+      .lightbox-prev { left: 6px; }
+      .lightbox-next { right: 6px; }
+      .header-cta { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" id="brand-mark" aria-hidden="true">—</span>
+        <span data-business-name>The Himalayan Trout House & Orchard</span>
+      </a>
+      <a class="header-cta" href="https://wa.me/919816044219?text=Hello%20The%20Himalayan%20Trout%20House%20%26%20Orchard%2C%20I%20found%20your%20listing%20on%20Google%20Maps%20and%20would%20like%20to%20ask%20about%20availability." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div>
+        <p class="eyebrow">Boutique Resort & Dining</p>
+        <h1>The Himalayan Trout House & Orchard</h1>
+        <p class="lede">
+          A simple booking page for The Himalayan Trout House & Orchard. Pick your dates, send them on WhatsApp,
+          and the property will confirm availability directly with you.
+        </p>
+        <div class="meta-row">
+          <span class="rating"><span>★</span> 4.8</span>
+          <span>342 Google reviews</span>
+          <span>Naggar Road, Katrain, Manali Valley, HP 175129</span>
+        </div>
+        <p class="praise" id="praise-line" data-praise="wood-fired trout & private orchard balcony views" hidden></p>
+        <div class="hero-actions">
+          <a class="btn-quiet" href="tel:+919816044219">Call the property</a>
+          <a class="btn-quiet" href="https://maps.google.com/?q=The+Himalayan+Trout+House+Manali" target="_blank" rel="noopener noreferrer">Open Google Maps</a>
+        </div>
+      </div>
+
+      <aside class="booking-card" id="booking-card" data-phone="919816044219" aria-label="Booking enquiry">
+        <h2>Check availability</h2>
+        <p class="card-note">Choose your dates. The message opens in WhatsApp so the property can reply directly.</p>
+
+        <label class="field">
+          <span>Check-in</span>
+          <input type="date" id="checkin" required>
+        </label>
+
+        <div class="field-pair">
+          <label class="field">
+            <span>Check-out</span>
+            <input type="date" id="checkout" required>
+          </label>
+          <label class="field">
+            <span>Guests</span>
+            <select id="guests">
+              <option value="1 guest">1 guest</option>
+              <option value="2 guests" selected>2 guests</option>
+              <option value="3 guests">3 guests</option>
+              <option value="4 guests">4 guests</option>
+              <option value="5 or more guests">5 or more</option>
+            </select>
+          </label>
+        </div>
+
+        <a class="btn-primary" id="booking-submit" href="https://wa.me/919816044219?text=Hello%20The%20Himalayan%20Trout%20House%20%26%20Orchard%2C%20I%20found%20your%20listing%20on%20Google%20Maps%20and%20would%20like%20to%20ask%20about%20availability." target="_blank" rel="noopener noreferrer">
+          Ask on WhatsApp
+        </a>
+        <p class="fineprint">No payment is taken on this page.</p>
+      </aside>
+    </section>
+
+    <section class="gallery-section wrap" id="photos-section" hidden aria-label="Photos">
+      <div class="section-head">
+        <h2>Photos</h2>
+        <span id="gallery-count"></span>
+      </div>
+      <div class="photo-grid" id="photo-grid"></div>
+    </section>
+
+    <section class="info wrap">
+      <div>
+        <h2>Where you will be</h2>
+        <p>Naggar Road, Katrain, Manali Valley, HP 175129</p>
+        <a href="https://maps.google.com/?q=The+Himalayan+Trout+House+Manali" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p>+919816044219</p>
+        <a href="tel:+919816044219">Call the property</a>
+      </div>
+      <div>
+        <h2>About this page</h2>
+        <p>This preview was prepared for The Himalayan Trout House & Orchard. Availability and rates are confirmed by the property on WhatsApp.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>The Himalayan Trout House & Orchard</span>
+      <span>Booking enquiry page</span>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
+      <button class="lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+      <img id="lightbox-image" alt="">
+      <button class="lightbox-next" id="lightbox-next" type="button" aria-label="Next photo">›</button>
+      <div class="lightbox-foot" id="lightbox-foot"></div>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="photo-data">["https://images.unsplash.com/photo-1566073771259-6a8506099945?w=320&auto=format&fit=crop&q=80","https://images.unsplash.com/photo-1582719508461-905c673771fd?w=320&auto=format&fit=crop&q=80","https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=320&auto=format&fit=crop&q=80"]</script>
+  <script>
+    (function () {
+      const businessName = document.querySelector('[data-business-name]').textContent.trim();
+      const brandMark = document.getElementById('brand-mark');
+      brandMark.textContent = businessName.charAt(0).toUpperCase() || '—';
+
+      const praiseLine = document.getElementById('praise-line');
+      const praise = (praiseLine.dataset.praise || '').trim();
+      if (praise) {
+        praiseLine.hidden = false;
+        praiseLine.innerHTML = '<strong>From guest reviews:</strong> ' + praise;
+      }
+
+      // Dates
+      const today = new Date();
+      const plus = (days) => {
+        const d = new Date(today);
+        d.setDate(d.getDate() + days);
+        return d.toISOString().slice(0, 10);
+      };
+      const checkin = document.getElementById('checkin');
+      const checkout = document.getElementById('checkout');
+      const guests = document.getElementById('guests');
+      checkin.min = plus(1);
+      checkout.min = plus(2);
+      checkin.value = plus(1);
+      checkout.value = plus(3);
+
+      const card = document.getElementById('booking-card');
+      const phone = (card.dataset.phone || '').replace(/[^0-9]/g, '');
+      const submit = document.getElementById('booking-submit');
+
+      function updateBookingLink() {
+        const from = checkin.value;
+        const to = checkout.value;
+        const people = guests.value;
+        const lines = [
+          'Hello ' + businessName + ',',
+          'I would like to ask about availability from ' + from + ' to ' + to + ' for ' + people + '.',
+          'I found your page through your Google Maps listing. Thank you.'
+        ];
+        submit.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(lines.join(' '));
+      }
+
+      [checkin, checkout, guests].forEach((el) => el.addEventListener('change', updateBookingLink));
+      updateBookingLink();
+
+      // Photos
+      let photos = [];
+      try {
+        photos = JSON.parse(document.getElementById('photo-data').textContent || '[]');
+      } catch (err) {
+        photos = [];
+      }
+      photos = photos.filter((src) => typeof src === 'string' && src.trim());
+
+      const section = document.getElementById('photos-section');
+      const grid = document.getElementById('photo-grid');
+      const count = document.getElementById('gallery-count');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightbox-image');
+      const lightboxFoot = document.getElementById('lightbox-foot');
+      let current = 0;
+
+      function placeholder() {
+        const div = document.createElement('div');
+        div.className = 'photo-placeholder';
+        div.textContent = businessName.charAt(0).toUpperCase();
+        return div;
+      }
+
+      function showPhoto(index) {
+        current = (index + photos.length) % photos.length;
+        lightboxImage.src = photos[current];
+        lightboxImage.alt = businessName + ' photo ' + (current + 1);
+        lightboxFoot.textContent = (current + 1) + ' / ' + photos.length;
+      }
+
+      if (photos.length) {
+        section.hidden = false;
+        count.textContent = photos.length + (photos.length === 1 ? ' photo' : ' photos');
+        if (photos.length <= 3) grid.classList.add('count-' + photos.length);
+
+        photos.forEach((src, index) => {
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'photo-tile';
+          tile.setAttribute('aria-label', 'Open photo ' + (index + 1));
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = businessName + ' photo ' + (index + 1);
+          img.loading = index === 0 ? 'eager' : 'lazy';
+          img.referrerPolicy = 'no-referrer';
+          img.addEventListener('error', () => {
+            img.replaceWith(placeholder());
+          }, { once: true });
+          tile.appendChild(img);
+          tile.addEventListener('click', () => {
+            showPhoto(index);
+            if (typeof lightbox.showModal === 'function') lightbox.showModal();
+            else lightbox.setAttribute('open', '');
+          });
+          grid.appendChild(tile);
+        });
+      }
+
+      document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
+      document.getElementById('lightbox-prev').addEventListener('click', () => showPhoto(current - 1));
+      document.getElementById('lightbox-next').addEventListener('click', () => showPhoto(current + 1));
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) lightbox.close();
+      });
+      lightbox.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') showPhoto(current - 1);
+        if (event.key === 'ArrowRight') showPhoto(current + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
